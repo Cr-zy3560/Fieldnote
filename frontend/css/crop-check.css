@@ -1,0 +1,288 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #F5F7F5;
+    color: #374151 !important;
+    line-height: 1.6;
+}
+
+/* Header */
+.header {
+    background: #276749;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    background: #1B4332;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.header a:hover{
+    transform: translatex(-10px);
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* Main page */
+.crop-page {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 30px;
+    padding: 35px 5%;
+}
+
+/* Sidebar */
+.crop-sidebar {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    height: fit-content;
+}
+
+.crop-sidebar h2 {
+    color: #1B4332;
+    margin-bottom: 5px;
+}
+
+.crop-sidebar p {
+    font-size: 14px;
+    color: #6B7280;
+    margin-bottom: 18px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid #D1D5DB;
+    border-radius: 7px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    background: #F9FAF9;
+} 
+
+.search-box input:focus {
+    outline: none;
+    border-color: #276749;
+}
+
+/* Crop cards */
+.crop-list {
+    display: grid;
+    gap: 12px;
+}
+
+.crop-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background: white;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 16px;
+}
+
+.crop-card img {
+    width: 65px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.crop-card:hover,
+.crop-card.active {
+    border: 2px solid #276749;
+    background: #EAF4EA;
+}
+
+/* Main checking area */
+.page-intro {
+    margin-bottom: 25px;
+}
+
+.page-intro h1 {
+    color: #1B4332;
+    font-size: 32px;
+}
+
+.page-intro p {
+    color: #6B7280;
+}
+
+/* Two-column layout */
+.checking-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #E5E7EB;
+}
+
+.panel h2 {
+    color: #1B4332;
+    margin-bottom: 12px;
+}
+
+#selected-crop {
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+/* Upload area */
+.upload-area {
+    border: 2px dashed #A7B9AC;
+    border-radius: 10px;
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: #FAFCFA;
+}
+
+.upload-icon {
+    font-size: 40px;
+}
+
+.upload-area p {
+    color: #6B7280;
+    font-size: 13px;
+}
+
+#image-preview {
+    max-width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.photo-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.upload-button,
+#remove-photo {
+    flex: 1;
+    text-align: center;
+    padding: 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.upload-button,
+#check-photo {
+    background: #276749;
+    color: white;
+    border: none;
+}
+
+#remove-photo {
+    background: #F3F4F3;
+    border: 1px solid #D1D5DB;
+    color: #000;
+}
+
+#check-photo {
+    width: 100%;
+    padding: 13px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#check-photo:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Results */
+.results-panel {
+    text-align: center;
+    min-height: 350px;
+}
+
+#result-content {
+    padding: 45px 10px;
+}
+
+.result-icon {
+    font-size: 40px;
+}
+
+#result-content p {
+    color: #6B7280;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.disclaimer {
+    margin-top: 25px;
+    color: #6B7280;
+    font-size: 15px;
+    text-align: center;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+
+    .crop-page {
+        grid-template-columns: 1fr;
+    }
+
+    .crop-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .checking-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* loader */
+.loading-message {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.loading-message h3 {
+    margin-top: 15px;
+    color: #276749;
+}
+
+.loading-message p {
+    color: #6B7280;
+}
+
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
