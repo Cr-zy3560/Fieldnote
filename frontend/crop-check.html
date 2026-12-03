@@ -15,17 +15,16 @@
     <div class="logo">
         🌱 Fieldnote
     </div>
-    <div class="language-control">
-        <label for="language-select">Language:</label>
-        <select id="language-select">
-            <option value="en">English</option>
-            <option value="sw">Kiswahili</option>
+    <div class="header-right">
+        <div class="language-control">
+            <label for="language-select">Language:</label>
+            <select id="language-select">
+                <option value="en">English</option>
+                <option value="sw">Kiswahili</option>
         </select>
+        </div>
+        <a href="index.html"><i class="fas fa-arrow-left"></i>Back</a>
     </div>
-    
-
-    <!-- <span>Crop Health Checker</span> -->
-    <a href="index.html"><i class="fas fa-arrow-left"></i>Back</a>
 </header>
 
 <main class="crop-page">
@@ -62,125 +61,128 @@
     <!-- Main checking area -->
     <section class="checking-area">
 
-        <div class="page-intro">
-            <h1>Check Your Crop</h1>
-            <p>Upload a clear photo of an affected plant to check for possible signs of disease.</p>
-        </div>
+    <div class="page-intro">
+        <h1>Check Your Crop</h1>
+        <p>Upload a clear photo of an affected plant to check for possible signs of disease.</p>
+    </div>
 
-        <div class="checking-grid">
+    <div class="checking-grid">
 
-            <!-- Photo upload section -->
-            <section class="panel">
+        <!-- Photo upload section -->
+        <section class="panel">
+            <div class="panel-header">
+                <span class="step-badge">Step 1</span>
                 <h2>Add a crop photo</h2>
+            </div>
 
-                <p id="selected-crop">Selected crop: Maize</p>
+            <p id="selected-crop">Selected crop: <strong>Maize</strong></p>
 
-                <div class="upload-area" id="upload-area">
+            <div class="upload-area" id="upload-area">
+                <img id="image-preview" alt="Selected crop photo preview" hidden>
 
-                    <img id="image-preview" alt="Selected crop photo preview" hidden>
-
-                    <div id="upload-placeholder">
+                <div id="upload-placeholder">
+                    <div class="icon-circle">
                         <span class="upload-icon">📷</span>
-                        <h3>Upload your crop photo</h3>
-                        <p>A clear, well-lit photo works best.</p>
+                    </div>
+                    <h3>Upload your crop photo</h3>
+                    <p>A clear, well-lit photo works best.</p>
+                </div>
+            </div>
+
+            <input type="file" id="photo-input" accept="image/*" hidden>
+
+            <div class="photo-actions">
+                <label for="photo-input" class="upload-button">
+                    Choose a crop photo
+                </label>
+
+                <button type="button" id="remove-photo">
+                    Remove photo
+                </button>
+            </div>
+
+            <button type="button" id="check-photo" disabled>
+                Check photo
+            </button>
+        </section>
+
+        <!-- Results section -->
+        <section class="panel results-panel">
+            <div class="panel-header">
+                <span class="step-badge">Step 2</span>
+                <h2>Crop assessment</h2>
+            </div>
+
+            <!-- Initial message -->
+            <div id="result-content" class="state-box">
+                <div class="icon-circle">
+                    <span class="result-icon">🌿</span>
+                </div>
+                <h3>Your results will appear here</h3>
+                <p>Select a crop and upload a photo to get started.</p>
+            </div>
+
+            <!-- Loading state -->
+            <div class="loading-message state-box" id="loading-message" hidden>
+                <div class="spinner-border text-success" role="status">
+                    <span class="visually-hidden">Loading…</span>
+                </div>
+                <h3>Analysing your crop...</h3>
+                <p>Please wait while we assess your photo.</p>
+            </div>
+
+            <!-- Error state -->
+            <div class="error-message state-box" id="error-message" hidden>
+                <div class="icon-circle error-circle">
+                    <i class="fas fa-circle-exclamation"></i>
+                </div>
+                <h3>Assessment unsuccessful</h3>
+                <p>Sorry, we couldn't analyse your photo. Please try again with a clearer image.</p>
+            </div>
+
+            <!-- Actual assessment results -->
+            <div class="assessment-results" id="assessment-results" hidden>
+
+                <div class="result-grid">
+                    <div class="result-item">
+                        <h4>Selected crop</h4>
+                        <p id="result-crop">—</p>
                     </div>
 
+                    <div class="result-item">
+                        <h4>Confidence level</h4>
+                        <p id="result-confidence" class="confidence-pill">—</p>
+                    </div>
+
+                    <div class="result-item full-width highlight-disease">
+                        <h4>Possible disease</h4>
+                        <p id="result-disease">—</p>
+                    </div>
+
+                    <div class="result-item full-width">
+                        <h4>Observed symptoms</h4>
+                        <p id="result-symptoms">—</p>
+                    </div>
                 </div>
 
-                <input type="file" id="photo-input" accept="image/*" hidden>
+                <!-- Recommendations -->
+                <div class="recommendations">
+                    <h3>
+                        <i class="fas fa-lightbulb"></i>
+                        Recommendations
+                    </h3>
 
-                <div class="photo-actions">
-                    <label for="photo-input" class="upload-button">
-                        Choose a crop photo
-                    </label>
-
-                    <button type="button" id="remove-photo">
-                        Remove photo
-                    </button>
+                    <ul id="recommendation-list">
+                        <li>Recommendations will appear here.</li>
+                    </ul>
                 </div>
 
-                <button type="button" id="check-photo" disabled>
-                    Check photo
-                </button>
+            </div>
 
-            </section>
-
-
-            <!-- Results section -->
-           
-<!-- Results section -->
-<section class="panel results-panel">
-
-    <h2>Crop assessment</h2>
-
-    <!-- Initial message -->
-    <div id="result-content">
-        <span class="result-icon">🌿</span>
-        <h3>Your results will appear here</h3>
-        <p>
-            Select a crop and upload a photo
-            to get started.
-        </p>
-    </div>
-
-    <!-- Loading state -->
-    <div class="loading-message" id="loading-message" hidden>
-        <div class="spinner-border fg-success" role="status">
-            <span class="visually-hidden">Loading…</span>
-        </div>
-        <h3>Analysing your crop...</h3>
-        <p>Please wait while we assess your photo.</p>
+        </section>
 
     </div>
-
-    <!-- Error state -->
-    <div class="error-message" id="error-message" hidden>
-        <i class="fas fa-circle-exclamation"></i>
-        <h3>Assessment unsuccessful</h3>
-        <p> Sorry, we couldn't analyse your photo. Please try again with a clearer image.</p>
-    </div>
-
-    <!-- Actual assessment results -->
-    <div class="assessment-results" id="assessment-results" hidden>
-
-        <h3>Assessment results</h3>
-
-        <div class="result-item">
-            <h4>Selected crop</h4>
-            <p id="result-crop">—</p>
-        </div>
-
-        <div class="result-item">
-            <h4>Possible disease</h4>
-            <p id="result-disease">—</p>
-        </div>
-
-        <div class="result-item">
-            <h4>Confidence level</h4>
-            <p id="result-confidence">—</p>
-        </div>
-
-        <div class="result-item">
-            <h4>Observed symptoms</h4>
-            <p id="result-symptoms">—</p>
-        </div>
-
-        <!-- Recommendations -->
-        <div class="recommendations">
-            <h3>
-                <i class="fas fa-lightbulb"></i>
-                Recommendations
-            </h3>
-
-            <ul id="recommendation-list">
-                <li>Recommendations will appear here.</li>
-            </ul>
-        </div>
-
-    </div>
-
 </section>
-
 
         </div>
 
