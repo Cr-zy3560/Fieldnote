@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Disease Detector</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/crop-check.css">
+    <link rel="shortcut icon" href="assets/plant.jpg" type="image/x-icon">
+
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        🌱 Fieldnote
+    </div>
+    <!-- <span>Crop Health Checker</span> -->
+    <a href="index.html"><i class="fas fa-arrow-left"></i>Back</a>
+</header>
+
+<main class="crop-page">
+
+    <!-- Crop selection sidebar -->
+    <aside class="crop-sidebar">
+
+        <h2>Select your crop</h2>
+        <p>Choose the crop you want to check.</p>
+
+        <div class="search-box">
+            <input type="search" id="crop-search" placeholder="Search crops, e.g. maize...">
+        </div>
+
+        <div class="crop-list" id="crop-list">
+
+            <button class="crop-card active" type="button" data-crop="Maize">
+                <img src="assets/maize.jpg" alt="Maize plant">
+                <span style="color: black;">Maize</span>
+            </button>
+
+            <button class="crop-card " type="button" data-crop="Beans">
+                <img src="assets/beans.jpg" alt="Bean plant">
+                <span style="color: black;">Beans</span>
+            </button>
+
+        </div>
+
+        <p id="no-crops" hidden>No matching crops found.</p>
+
+    </aside>
+
+
+    <!-- Main checking area -->
+    <section class="checking-area">
+
+        <div class="page-intro">
+            <h1>Check Your Crop</h1>
+            <p>Upload a clear photo of an affected plant to check for possible signs of disease.</p>
+        </div>
+
+        <div class="checking-grid">
+
+            <!-- Photo upload section -->
+            <section class="panel">
+                <h2>Add a crop photo</h2>
+
+                <p id="selected-crop">Selected crop: Maize</p>
+
+                <div class="upload-area" id="upload-area">
+
+                    <img id="image-preview" alt="Selected crop photo preview" hidden>
+
+                    <div id="upload-placeholder">
+                        <span class="upload-icon">📷</span>
+                        <h3>Upload your crop photo</h3>
+                        <p>A clear, well-lit photo works best.</p>
+                    </div>
+
+                </div>
+
+                <input type="file" id="photo-input" accept="image/*" hidden>
+
+                <div class="photo-actions">
+                    <label for="photo-input" class="upload-button">
+                        Choose a crop photo
+                    </label>
+
+                    <button type="button" id="remove-photo">
+                        Remove photo
+                    </button>
+                </div>
+
+                <button type="button" id="check-photo" disabled>
+                    Check photo
+                </button>
+
+            </section>
+
+
+            <!-- Results section -->
+           
+<!-- Results section -->
+<section class="panel results-panel">
+
+    <h2>Crop assessment</h2>
+
+    <!-- Initial message -->
+    <div id="result-content">
+        <span class="result-icon">🌿</span>
+        <h3>Your results will appear here</h3>
+        <p>
+            Select a crop and upload a photo
+            to get started.
+        </p>
+    </div>
+
+    <!-- Loading state -->
+    <div class="loading-message" id="loading-message" hidden>
+        <div class="spinner-border fg-success" role="status">
+            <span class="visually-hidden">Loading…</span>
+        </div>
+        <h3>Analysing your crop...</h3>
+        <p>Please wait while we assess your photo.</p>
+
+    </div>
+
+    <!-- Error state -->
+    <div class="error-message" id="error-message" hidden>
+        <i class="fas fa-circle-exclamation"></i>
+        <h3>Assessment unsuccessful</h3>
+        <p> Sorry, we couldn't analyse your photo. Please try again with a clearer image.</p>
+    </div>
+
+    <!-- Actual assessment results -->
+    <div class="assessment-results" id="assessment-results" hidden>
+
+        <h3>Assessment results</h3>
+
+        <div class="result-item">
+            <h4>Selected crop</h4>
+            <p id="result-crop">—</p>
+        </div>
+
+        <div class="result-item">
+            <h4>Possible disease</h4>
+            <p id="result-disease">—</p>
+        </div>
+
+        <div class="result-item">
+            <h4>Confidence level</h4>
+            <p id="result-confidence">—</p>
+        </div>
+
+        <div class="result-item">
+            <h4>Observed symptoms</h4>
+            <p id="result-symptoms">—</p>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="recommendations">
+            <h3>
+                <i class="fas fa-lightbulb"></i>
+                Recommendations
+            </h3>
+
+            <ul id="recommendation-list">
+                <li>Recommendations will appear here.</li>
+            </ul>
+        </div>
+
+    </div>
+
+</section>
+
+
+        </div>
+
+    </section>
+
+</main>
+
+    <footer>
+        <p class="disclaimer"> Note: An assessment is a suggestion, not a confirmed diagnosis. Consult an agricultural officer if uncertain.</p>
+    </footer>
+
+<script src="https://kit.fontawesome.com/a9cdbedf57.js" crossorigin="anonymous"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
