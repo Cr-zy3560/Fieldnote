@@ -345,8 +345,8 @@
 
     const items = document.querySelectorAll("#assessment-results .result-item");
     if (items[0]?.querySelector("h4")) items[0].querySelector("h4").textContent = dict.labelCrop;
-    if (items[1]?.querySelector("h4")) items[1].querySelector("h4").textContent = dict.labelDisease;
-    if (items[2]?.querySelector("h4")) items[2].querySelector("h4").textContent = dict.labelConfidence;
+    if (items[1]?.querySelector("h4")) items[1].querySelector("h4").textContent = dict.labelConfidence;
+    if (items[2]?.querySelector("h4")) items[2].querySelector("h4").textContent = dict.labelDisease;
     if (items[3]?.querySelector("h4")) items[3].querySelector("h4").textContent = dict.labelSymptoms;
 
     const recHeading = document.querySelector(".recommendations h3");
